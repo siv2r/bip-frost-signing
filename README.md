@@ -7,7 +7,7 @@
   Assigned: 2026-01-30
   License: CC0-1.0
   Discussion: 2024-07-31: https://groups.google.com/g/bitcoindev/c/PeMp2HQl-H4/m/AcJtK0aKAwAJ
-  Version: 0.12.1
+  Version: 0.13.0
   Requires: 340
 ```
 
@@ -545,8 +545,10 @@ Algorithm *GetSessionValues(session_ctx)*:
 - For *i = 1 .. v*:
   - Let *tweak_ctx<sub>i</sub> = ApplyTweak(tweak_ctx<sub>i-1</sub>, tweak<sub>i</sub>, is_xonly_t<sub>i</sub>)*; fail if that fails
 - Let *(Q, gacc, tacc) = tweak_ctx<sub>v</sub>*
+- Let *g = Scalar(1)* if *has_even_y(Q)*, otherwise let *g = Scalar(-1)*
+- Let *share_negated = 0* if *g &middot; gacc = Scalar(1)*, otherwise let *share_negated = 1*
 - Let *ser_ids = SerializeIds(id<sub>1..u</sub>)*
-- Let *b = scalar_from_bytes_wrapping(hash<sub>BIP0445/noncecoef</sub>(bytes(4, u) || ser_ids || aggnonce || xbytes(Q) || m))*
+- Let *b = scalar_from_bytes_wrapping(hash<sub>BIP0445/noncecoef</sub>(bytes(4, u) || ser_ids || aggnonce || xbytes(Q) || bytes(1, share_negated) || m))*
 - Fail if *b = Scalar(0)*[^negligible-zero-scalar]
 - Let *R<sub>1</sub> = cpoint_ext(aggnonce[0:33]), R<sub>2</sub> = cpoint_ext(aggnonce[33:66])*; fail if that fails and blame the coordinator for invalid *aggnonce*
 - Let *R' = R<sub>1</sub> + b &middot; R<sub>2</sub>*
@@ -890,6 +892,7 @@ This document proposes a standard for the FROST threshold signature scheme that 
 
 ## Changelog
 
+- *0.13.0* (2026-12-04): Add the factor *g &middot; gacc*, by which *Sign* multiplies the secret share, to the *noncecoef* hash input, so that a threshold public key and its negation no longer give the same nonce coefficient *b*. The affected test vectors were regenerated.
 - *0.12.1* (2026-10-10): Add test vectors for *ValidateThresholdInfo* and for the upper bound *n <= 128* on the number of participants.
 - *0.12.0* (2026-10-08): Add an optional *signer_id* argument to *NonceGen*, and make it mandatory in *CounterNonceGen*. The affected test vectors were regenerated.
 - *0.11.3* (2026-10-07): Cite the polynomial-time LDVR attack for large *n*[[GT26][ldvr-attack]], and fix minor inconsistencies in the BIP text.

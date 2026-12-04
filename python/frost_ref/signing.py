@@ -397,10 +397,17 @@ def get_session_values(
         raise ValueError("The aggnonce must be a 66-byte array.")
     # the signers are a set, so serialize_ids sorts to keep b independent of ids order
     ser_ids = serialize_ids(ids)
+    g = Scalar(1) if Q.has_even_y() else Scalar(-1)
+    share_negated = 0 if g * gacc == Scalar(1) else 1
     b = Scalar.from_bytes_wrapping(
         tagged_hash(
             FROST_TAG_NONCECOEF,
-            len(ids).to_bytes(4, "big") + ser_ids + aggnonce + Q.to_bytes_xonly() + msg,
+            len(ids).to_bytes(4, "big")
+            + ser_ids
+            + aggnonce
+            + Q.to_bytes_xonly()
+            + share_negated.to_bytes(1, "big")
+            + msg,
         )
     )
     assert b != 0

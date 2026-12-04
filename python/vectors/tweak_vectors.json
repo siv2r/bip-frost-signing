@@ -48,7 +48,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0],
                     "is_xonly": [true],
-                    "expected": "F9D628F22F0CE83B04E888971472596F70754B5044473853F2464C6DD7A8091B"
+                    "expected": "F8FDA819C873C70867C282C8F0DD994888A8F007A85906E7B047FEE26237C493"
                 },
                 {
                     "tc_id": 2,
@@ -63,7 +63,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0],
                     "is_xonly": [false],
-                    "expected": "F9D628F22F0CE83B04E888971472596F70754B5044473853F2464C6DD7A8091B"
+                    "expected": "F8FDA819C873C70867C282C8F0DD994888A8F007A85906E7B047FEE26237C493"
                 },
                 {
                     "tc_id": 3,
@@ -78,7 +78,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1],
                     "is_xonly": [false, true],
-                    "expected": "55E01D1976FF7A236BA2A0051CFAE6DDBF23D5B5B3159E8C717E380AB8C32CBB"
+                    "expected": "D299C58ED11D0D4B9C049229B438249AE35F7D3A333777FCF59728F54738F24F"
                 },
                 {
                     "tc_id": 4,
@@ -93,7 +93,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1, 2, 3],
                     "is_xonly": [true, false, true, false],
-                    "expected": "BBE0F7C4ED3027F0AC1C5E35731BE0A7EF6A78D15A1A9AAC8D0C01B2AA7FD4D8"
+                    "expected": "77E681415AF27294A597DA9FF580546B0C46B5D1587E0C3BBFBF01DE51AE883E"
                 },
                 {
                     "tc_id": 5,
@@ -108,7 +108,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1, 2, 3],
                     "is_xonly": [false, false, true, true],
-                    "expected": "30CFDD50B5F08DFE30E30F1DEE0CE1BD0168D3E53F545D4DED4D411A17CD9ADE"
+                    "expected": "0646647A9FCD195CCC76DAB7C4741CF080334FF1DB666E6D0B2FB35664D3A647"
                 },
                 {
                     "tc_id": 6,
@@ -123,7 +123,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [6],
                     "is_xonly": [false],
-                    "expected": "BD7C4B381E7A7CE76891C064CE565246643D47A8D8E5035C1536C8402B290108"
+                    "expected": "B522595796CF0A1CE3332E3D5C8077D09A4D6075C2EFD5606BFD144897A2BA3A"
                 }
             ],
             "error_tests": [
@@ -228,7 +228,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0],
                     "is_xonly": [true],
-                    "expected": "396CC361BD2CDF0BD376472E17939CC3BFBF01AA8A5046F0E51DE682A13DBD77"
+                    "expected": "ACD51141371E1B5DF8301198F3975E2EC0DC28EE8525E8D12F091F74FDE1F67A"
                 },
                 {
                     "tc_id": 11,
@@ -243,7 +243,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0],
                     "is_xonly": [false],
-                    "expected": "B8BA5361F64C2C0E5DDCAA8FC75C65A4B4D13A0D084E26F693474D38F637975D"
+                    "expected": "239314728B7DE6215F74CE02DA269ED5403C635AD5620AB074B0A6642C282AAF"
                 },
                 {
                     "tc_id": 12,
@@ -258,7 +258,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1],
                     "is_xonly": [false, true],
-                    "expected": "4BCD55792F9B36D674CB71F7AB3BCE009CEA072925930FDEA84C1F9BD7850A08"
+                    "expected": "319AC1288F2446730649CB720E0CD7B803DE44B2AC6192E3859DCFECDBA0BFB4"
                 },
                 {
                     "tc_id": 13,
@@ -273,7 +273,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1, 2, 3],
                     "is_xonly": [true, false, true, false],
-                    "expected": "1D302063CD13BF030EE6D191B7EB4CAC4B4F24858D4814063D65E510E5E26366"
+                    "expected": "A2E25A4139F2776B1F0D47BAFAF0B2611900F365E1EB222558AB705085198046"
                 },
                 {
                     "tc_id": 14,
@@ -288,7 +288,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1, 2, 3],
                     "is_xonly": [false, false, true, true],
-                    "expected": "D91306E6833410CB9D4B25088A0B4611FEC2F4DC13091817AEC0EB176901F836"
+                    "expected": "66C759DB3A3E2F459ACEE0FF243BC08CAF3EC799CC43617369F121F6004741EA"
                 },
                 {
                     "tc_id": 15,
@@ -303,7 +303,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [6],
                     "is_xonly": [false],
-                    "expected": "C96FB641EAEC508DB67C6984559FACE70292D0A9628B4B1CBAFAC32C132EE5B5"
+                    "expected": "D3E60319D5ADE1B7B49B613CF2FA54CE96DAB093D121AC956FB8FC3A0DEFE133"
                 }
             ],
             "error_tests": [
@@ -408,7 +408,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0],
                     "is_xonly": [true],
-                    "expected": "4EB54BE276AFB2BCA09DBAF12AA5934C60A87565C0A021406142DAE2DD965170"
+                    "expected": "FC6FFAA4133CEBD3780C2334947ABAD2A2D7317281A1302C0B170BDE6A2E8055"
                 },
                 {
                     "tc_id": 20,
@@ -423,7 +423,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0],
                     "is_xonly": [false],
-                    "expected": "4EB54BE276AFB2BCA09DBAF12AA5934C60A87565C0A021406142DAE2DD965170"
+                    "expected": "FC6FFAA4133CEBD3780C2334947ABAD2A2D7317281A1302C0B170BDE6A2E8055"
                 },
                 {
                     "tc_id": 21,
@@ -438,7 +438,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1],
                     "is_xonly": [false, true],
-                    "expected": "55EE01A124BD2948FDA3D034B27A4D8361047743969137711EE26D8D4E523DE6"
+                    "expected": "7BC5C6E8E4C2A58A168EA1919C7ACF6CF56308F5FF1234E431166D87A0483C26"
                 },
                 {
                     "tc_id": 22,
@@ -453,7 +453,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1, 2, 3],
                     "is_xonly": [true, false, true, false],
-                    "expected": "31E143AC4601E1288F8427C902BAF27051B6EA41938BF235BCD794B09C922C89"
+                    "expected": "82BF41526FFB596BF87C3B02D1D50D4CED66454F88BC461DE5EACC82602D450B"
                 },
                 {
                     "tc_id": 23,
@@ -468,7 +468,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1, 2, 3],
                     "is_xonly": [false, false, true, true],
-                    "expected": "771A36036DCA72307B9993BC19FF0B102EFCC1E26434DF788E72308B9EB075D8"
+                    "expected": "D33A8F06A58C389A7CB5BF76A5AB2073B0C6FAE981220B8DEA1C908F09CFD03D"
                 },
                 {
                     "tc_id": 24,
@@ -483,7 +483,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [6],
                     "is_xonly": [false],
-                    "expected": "91E4A40A3DA4CE2E9F570C132E6C99ECD303E521569B048C0A3463440F0E2E70"
+                    "expected": "88106E33D34302E37E409BA4B3CEDEAE7A594A702F3850F02D64EC4420F26C78"
                 }
             ],
             "error_tests": [
@@ -596,7 +596,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0],
                     "is_xonly": [true],
-                    "expected": "4AF19AB9CD8E12FBF436436C277A77FB2FB832CF6243F916DD5F94AC29616BC4"
+                    "expected": "F142C1A1CB74FDE78CA36B78672D5EA902F0D111D6E89B99ADC4E55078257811"
                 },
                 {
                     "tc_id": 29,
@@ -611,7 +611,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0],
                     "is_xonly": [false],
-                    "expected": "36E2C7CC0C32770EDB5DA309564427CF5B69A9C1BEE014151B0F34B69621822D"
+                    "expected": "0837B9BA1FEBCF41F274C9D814ED3699916068D9538F8714D75708DDB1447996"
                 },
                 {
                     "tc_id": 30,
@@ -626,7 +626,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1],
                     "is_xonly": [false, true],
-                    "expected": "337FC9AC997353DE2F4F0704E4A94F89DB625E8899C2C59E1F0CEF910B08F6F1"
+                    "expected": "D3EDE4EC0778B1F2143B0BB4D11534942C3830656E3F57D9A8409401B2D7DD4B"
                 },
                 {
                     "tc_id": 31,
@@ -641,7 +641,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1, 2, 3],
                     "is_xonly": [true, false, true, false],
-                    "expected": "2357ADF3CF19916B3C674768DBAB6F03404CA7611613604B0D8D55B712787690"
+                    "expected": "830D450E5B8722A69FD2B18C4F394EE3A8995C4D925947343CCE04524ACA80B7"
                 },
                 {
                     "tc_id": 32,
@@ -656,7 +656,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [0, 1, 2, 3],
                     "is_xonly": [false, false, true, true],
-                    "expected": "FA286B11AA321562E2B1B8717AD8086FE38CBACCB0AEC44DA2268C11635F7F0E"
+                    "expected": "76642453B899CE1D544BA41E05DF4B3F2962811B0FDB14F1557894092139D5B3"
                 },
                 {
                     "tc_id": 33,
@@ -671,7 +671,7 @@
                     "msg": "F95466D086770E689964664219266FE5ED215C92AE20BAB5C9D79ADDDDF3C0CF",
                     "tweak_indices": [6],
                     "is_xonly": [false],
-                    "expected": "60FB61FAD5E39D825681DB8F52A7317E9E30EE034B761A1D0A66F4D88A9F2830"
+                    "expected": "F7C82DDAD0934B91CDB6EE47F43CB4CA220787977446B8A533EEA491B953FEC0"
                 }
             ],
             "error_tests": [
