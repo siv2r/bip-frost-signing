@@ -7,7 +7,7 @@
   Assigned: 2026-01-30
   License: CC0-1.0
   Discussion: 2024-07-31: https://groups.google.com/g/bitcoindev/c/PeMp2HQl-H4/m/AcJtK0aKAwAJ
-  Version: 0.13.0
+  Version: 0.14.0
   Requires: 340
 ```
 
@@ -198,7 +198,7 @@ but this method is not compatible with the defense-in-depth mechanism described 
 FROST signers are typically stateful: they generate *secnonce*, store it, and later use it to produce a partial signature after receiving the aggregated nonce.
 However, stateless signing is possible when one signer obtains the aggregate nonce of all OTHER signers before generating their own nonce.
 The coordinator collects the other signers' *pubnonces*, computes their aggregate (*aggothernonce*), and provides it to the stateless signer.
-The stateless signer then runs *NonceGen*, *NonceAgg*, and *Sign* in sequence and sends its *pubnonce* and partial signature together to the coordinator, which computes the aggregate nonce of all signers and sends it to the other signers.
+The stateless signer then runs *NonceGen*, adds *aggothernonce* to its *pubnonce* as in *DeterministicSign*, runs *Sign*, and sends its *pubnonce* and partial signature together to the coordinator, which computes the aggregate nonce of all signers and sends it to the other signers.
 Stateless signers may want to consider signing deterministically (see [Modifications to Nonce Generation](#modifications-to-nonce-generation)) to remove the reliance on the random number generator in the *NonceGen* algorithm.
 
 ### Identifying Malicious Signers
@@ -743,7 +743,8 @@ Algorithm *DeterministicSign(secshare, signer_id, aggothernonce, n, t, id<sub>1.
 - Let *pubnonce = cbytes(R<sub>\*,1</sub>) || cbytes(R<sub>\*,2</sub>)*
 - Let *secnonce = scalar_to_bytes(k<sub>1</sub>) || scalar_to_bytes(k<sub>2</sub>)*
 - If the optional argument *aggothernonce* is present:
-  - Let *aggnonce = NonceAgg((pubnonce, aggothernonce))*; fail if that fails and blame the coordinator for invalid *aggothernonce*
+  - Let *R<sub>1</sub> = R<sub>\*,1</sub> + cpoint_ext(aggothernonce[0:33]), R<sub>2</sub> = R<sub>\*,2</sub> + cpoint_ext(aggothernonce[33:66])*; fail if that fails and blame the coordinator for invalid *aggothernonce*
+  - Let *aggnonce = cbytes_ext(R<sub>1</sub>) || cbytes_ext(R<sub>2</sub>)*
 - Else:
   - Let *aggnonce = pubnonce*
 - Let *session_ctx = (n, t, u, id<sub>1..u</sub>, pubshare<sub>1..u</sub>, thresh_pk, aggnonce, v, tweak<sub>1..v</sub>, is_xonly_t<sub>1..v</sub>, m)*
@@ -892,6 +893,7 @@ This document proposes a standard for the FROST threshold signature scheme that 
 
 ## Changelog
 
+- *0.14.0* (2026-12-05): In *DeterministicSign*, decode *aggothernonce* with *cpoint_ext* instead of passing it to *NonceAgg*, so that the coordinator is no longer blamed when the other signers' nonces cancel, and fix the unforgeability argument for the infinity fallback in *GetSessionValues*. The affected test vectors were updated.
 - *0.13.0* (2026-12-04): Add the factor *g &middot; gacc*, by which *Sign* multiplies the secret share, to the *noncecoef* hash input, so that a threshold public key and its negation no longer give the same nonce coefficient *b*. The affected test vectors were regenerated.
 - *0.12.1* (2026-10-10): Add test vectors for *ValidateThresholdInfo* and for the upper bound *n <= 128* on the number of participants.
 - *0.12.0* (2026-10-08): Add an optional *signer_id* argument to *NonceGen*, and make it mandatory in *CounterNonceGen*. The affected test vectors were regenerated.

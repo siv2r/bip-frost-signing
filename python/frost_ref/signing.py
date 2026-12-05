@@ -589,11 +589,15 @@ def deterministic_sign(
     if aggothernonce is None:
         aggnonce = pubnonce
     else:
+        # aggothernonce may hold infinity in either half, which nonce_agg rejects, so parse and add outside it.
         try:
-            aggnonce = nonce_agg([pubnonce, aggothernonce])
-        except InvalidContributionError:
-            # pubnonce is always valid, so any failure is due to aggothernonce.
+            R1_other = GE.from_bytes_compressed_with_infinity(aggothernonce[0:33])
+            R2_other = GE.from_bytes_compressed_with_infinity(aggothernonce[33:66])
+        except ValueError:
             raise InvalidContributionError(None, "aggothernonce")
+        aggnonce = (R1_partial + R1_other).to_bytes_compressed_with_infinity() + (
+            R2_partial + R2_other
+        ).to_bytes_compressed_with_infinity()
     session_ctx = SessionContext(
         n, t, ids, pubshares, thresh_pk, aggnonce, tweaks, is_xonly, msg
     )
